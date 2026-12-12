@@ -129,17 +129,7 @@ Confirm the selected adapter in the error details and compare it with the suppor
 
 ### Rex cannot verify the invoking pane
 
-Run `aw switch feature-auth --tab` for an existing worktree or `aw create feature-auth --tab` for a new one from inside Rex. Rex supplies its CLI on the pane’s PATH. An outer shell may lack it, and shell startup files can overwrite PATH. Check inside the invoking pane:
-
-```bash
-command -v rex
-printf '%s\n' "$TERM_PROGRAM" "$REX_BLOCK"
-rex --autostart=false session inspect "$REX_BLOCK" --json
-```
-
-If the CLI is missing, preserve the inherited PATH in your shell startup files and open a fresh Rex pane. If inspection fails, retry from a live pane. Keep the full `block:…` ID Rex supplies. Arashi checks that pane before create runs hooks or changes worktrees. Dry runs skip this check.
-
-Rex calls a tab a window. Arashi opens it in the invoking pane’s session, even when another session has focus. The original pane stays open. Explicit launchers and nested managed contexts such as tmux still take precedence. If launch fails after creation, check the tabs and `aw list` before retrying with `aw switch`. Arashi never retries an unconfirmed Rex window request.
+Run `command -v rex` inside the invoking Rex pane. Confirm that `TERM_PROGRAM=rex` and that Rex supplied a full, live `REX_BLOCK` ID. See [Check the invoking pane](/workflows/rex/#check-the-invoking-pane) for session inspection and recovery steps.
 
 ### A supported tab fails to launch
 
@@ -163,4 +153,5 @@ Check nested managed-context markers first. Ghostty containing tmux must select 
 - [Herdr workflow](/workflows/herdr/)
 - [cmux workflow](/workflows/cmux/)
 - [Kitty workflow](/workflows/kitty/)
+- [Rex workflow](/workflows/rex/)
 - [Scripts and CI](/workflows/automation/)

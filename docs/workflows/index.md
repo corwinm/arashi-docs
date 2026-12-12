@@ -27,5 +27,6 @@ sidebar:
 - [Herdr](/workflows/herdr/)
 - [cmux](/workflows/cmux/)
 - [Kitty](/workflows/kitty/)
+- [Rex](/workflows/rex/)
 
 For exact behavior, use [Reference](/reference/) or [Commands](/commands/).

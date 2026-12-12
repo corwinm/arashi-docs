@@ -53,7 +53,8 @@ export default defineConfig({
                 { label: "tmux and sesh", link: "/workflows/tmux-and-sesh/" },
                 { label: "Herdr", link: "/workflows/herdr/" },
                 { label: "cmux", link: "/workflows/cmux/" },
-                { label: "Kitty", link: "/workflows/kitty/" }
+                { label: "Kitty", link: "/workflows/kitty/" },
+                { label: "Rex", link: "/workflows/rex/" }
               ]
             }
           ]
