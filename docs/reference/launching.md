@@ -63,6 +63,7 @@ Nested tmux remains authoritative over Herdr, cmux, Kitty, and its containing te
 | Launcher or context | Default independent launch | Explicit tab | Required target evidence |
 | --- | --- | --- | --- |
 | Windows Terminal | New window | True tab | Current window/profile when available |
+| Rex | Normal automatic launch, no Rex session creation | Focused tab in the invoking session | `TERM_PROGRAM=rex`, full live `REX_BLOCK` and `rex` on PATH |
 | WezTerm | New window | True tab | Current exact pane for tab targeting |
 | managed Kitty | Exact managed session/tab | Managed tab | Managed remote-control identity |
 | tmux / sesh | tmux window or sesh-managed session | Managed tab equivalent | Active tmux/session evidence |
@@ -125,6 +126,20 @@ Use `--tab` only when one invocation should differ from the normal default new-w
 ### A tab request reports unsupported
 
 Confirm the selected adapter in the error details and compare it with the support matrix. Do not expect Arashi to open a window as a fallback. For WezTerm, run from a context with an exact pane. For Herdr, run inside an active workspace. For Kitty, use the managed remote-control workflow rather than an unmanaged Kitty process.
+
+### Rex cannot verify the invoking pane
+
+Run `aw switch feature-auth --tab` for an existing worktree or `aw create feature-auth --tab` for a new one from inside Rex. Rex supplies its CLI on the pane’s PATH. An outer shell may lack it, and shell startup files can overwrite PATH. Check inside the invoking pane:
+
+```bash
+command -v rex
+printf '%s\n' "$TERM_PROGRAM" "$REX_BLOCK"
+rex --autostart=false session inspect "$REX_BLOCK" --json
+```
+
+If the CLI is missing, preserve the inherited PATH in your shell startup files and open a fresh Rex pane. If inspection fails, retry from a live pane. Keep the full `block:…` ID Rex supplies. Arashi checks that pane before create runs hooks or changes worktrees. Dry runs skip this check.
+
+Rex calls a tab a window. Arashi opens it in the invoking pane’s session, even when another session has focus. The original pane stays open. Explicit launchers and nested managed contexts such as tmux still take precedence. If launch fails after creation, check the tabs and `aw list` before retrying with `aw switch`. Arashi never retries an unconfirmed Rex window request.
 
 ### A supported tab fails to launch
 
