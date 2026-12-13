@@ -31,7 +31,7 @@ Native sessions need neither tmux nor sesh. The separate [sesh flow](/workflows/
 }
 ```
 
-Explicit launchers override defaults. Use `aw switch feature-auth --ignore-configured-launcher` for automatic launch or `aw create feature-search --no-launch` to skip launch. Plain `--tab` bypasses named defaults. Avoid combining `--rex` with other launchers or `--cd`. Launches are unavailable with `--json`.
+Explicit launchers override defaults. Use `aw switch feature-auth --launch --ignore-configured-launcher` for automatic launch or `aw create feature-search --no-launch` to skip launch. Plain `--tab` bypasses named defaults. Avoid combining `--rex` with other launchers or `--cd`. Launches are unavailable with `--json`.
 
 ## Open a tab
 
@@ -79,7 +79,7 @@ Arashi verifies the pane before `aw create` runs hooks or changes worktrees. A d
 
 **Tabs.** If Arashi reports `LAUNCH_FAILED`, check the open tabs first. Rex may have created a tab without confirming it. Arashi does not retry or open a different terminal.
 
-After `aw create`, run `aw list` to find the worktree. If it exists and no tab opened, use `aw switch feature-search --tab` to open it.
+After `aw create`, run `aw list` to find the worktree. If it exists and no tab opened, use `aw switch feature-search --rex --tab` to open it.
 
 ## Related
 
