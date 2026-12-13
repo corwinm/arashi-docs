@@ -163,7 +163,7 @@ Retries retain the original environment, provider instance, model/options, and p
 
 ### Prerequisites, output, and recovery
 
-Use a running local T3 environment on the repository host, matching stable official CLI/server versions 0.0.43 or later, protocol 1, authenticated orchestration read/operate scopes, and an available provider/catalog. Arashi uses the official CLI to issue and revoke a short-lived session. It does not install T3, scan ports, guess profiles, or read private databases. See [setup and compatibility](/workflows/t3-code/#set-up-t3-code).
+Use a running local T3 environment on the repository host, matching stable official CLI/server versions 0.1.15 or later, protocol 2, authenticated orchestration read/operate scopes, and an available provider/catalog. Arashi uses the official CLI to issue and revoke a short-lived session. It does not install T3, scan ports, guess profiles, or read private databases. See [setup and compatibility](/workflows/t3-code/#set-up-t3-code).
 
 Arashi reports the exact branch, repository, checkout, intent, permission/selection, and available environment/project/thread/message identifiers. Manually select the reported project/thread in a desktop, web, or mobile T3 client connected to the same host environment. No client opens or focuses automatically, and the original conversation remains attached to its original checkout.
 

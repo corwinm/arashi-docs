@@ -139,7 +139,11 @@ For automation, `--json` returns handoff stages at `data.t3Handoff`, or `error.d
 
 ## Compatibility
 
-The adapter accepts stable T3 releases from 0.0.43 onward when the CLI and server versions match and the environment provides orchestration protocol 1 with the required authentication and model catalog. Compatibility is checked during each handoff. Nightly/prerelease builds and incompatible protocols are rejected. Create handoff has been verified end to end on macOS arm64 using `gpt-6.1-sol` with medium effort; this is not evidence for switch handoff. Windows, Linux, and mobile have not been validated end to end against a real provider.
+The adapter accepts stable T3 releases from 0.1.15 onward when the CLI and server versions match and the environment provides orchestration protocol 2 with the required authentication and model catalog. Compatibility is checked during each handoff. Nightly/prerelease builds and incompatible protocols are rejected.
+
+Upgrade both components together, then run `t3 --version` and `aw doctor --t3`. Arashi uses the exact parent checkout as the T3 project root and explicitly selects the root even when the project defaults to a new worktree. A single launch request includes the first message and permission. If the response is lost, retry the same intent to check the saved thread and user message IDs. Older receipts still prevent duplicate tasks and require manual reconciliation.
+
+On macOS, the 0.1.15 CLI and server passed preview and create dry-run. Authenticated reads and project creation were checked on a disposable server. Launch and recovery were tested with fixtures. Live provider execution remains unverified for protocol 2.
 
 ## Related
 
