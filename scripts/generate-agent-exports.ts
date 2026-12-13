@@ -28,6 +28,7 @@ const coreOrder = [
   "workflows/environment-integrations.md",
   "workflows/herdr.md",
   "workflows/kitty.md",
+  "workflows/rex.md",
   "workflows/vscode.md",
   "workflows/tmux-and-sesh.md",
   "reference/index.md",
@@ -77,6 +78,7 @@ const requiredRoutes = [
   "workflows/environment-integrations.md",
   "workflows/herdr.md",
   "workflows/kitty.md",
+  "workflows/rex.md",
   "reference.md",
   "reference/configuration.md",
   "reference/hooks.md",
@@ -396,6 +398,7 @@ function renderLlmsTxt(): string {
 - [Launch reference Markdown](${site}/reference/launching.md)
 - [Herdr workflow Markdown](${site}/workflows/herdr.md)
 - [Kitty workflow Markdown](${site}/workflows/kitty.md)
+- [Rex workflow Markdown](${site}/workflows/rex.md)
 - [tmux and sesh workflow Markdown](${site}/workflows/tmux-and-sesh.md)
 - [Switch command Markdown](${site}/commands/switch.md)
 - [Create command Markdown](${site}/commands/create.md)
@@ -412,6 +415,7 @@ function renderLlmsTxt(): string {
 - [Launch disposition workflow](${site}/reference/launching/)
 - [Herdr workflow](${site}/workflows/herdr/)
 - [Kitty workflow](${site}/workflows/kitty/)
+- [Rex workflow](${site}/workflows/rex/)
 - [VS Code workflow](${site}/workflows/vscode/)
 - [tmux and sesh workflow](${site}/workflows/tmux-and-sesh/)
 `;

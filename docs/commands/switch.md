@@ -189,4 +189,5 @@ In T3 mode, deprecated `--no-cd` conflicts with `--t3`; deprecated `--no-default
 - [Herdr workflow guide](/workflows/herdr/)
 - [cmux workflow guide](/workflows/cmux/)
 - [Kitty workflow guide](/workflows/kitty/)
+- [Rex workflow guide](/workflows/rex/)
 - [Launching](/reference/launching/)

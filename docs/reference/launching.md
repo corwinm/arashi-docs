@@ -63,6 +63,7 @@ Nested tmux remains authoritative over Herdr, cmux, Kitty, and its containing te
 | Launcher or context | Default independent launch | Explicit tab | Required target evidence |
 | --- | --- | --- | --- |
 | Windows Terminal | New window | True tab | Current window/profile when available |
+| Rex | Normal automatic launch, no Rex session creation | Focused tab in the invoking session | `TERM_PROGRAM=rex`, full live `REX_BLOCK` and `rex` on PATH |
 | WezTerm | New window | True tab | Current exact pane for tab targeting |
 | managed Kitty | Exact managed session/tab | Managed tab | Managed remote-control identity |
 | tmux / sesh | tmux window or sesh-managed session | Managed tab equivalent | Active tmux/session evidence |
@@ -126,6 +127,10 @@ Use `--tab` only when one invocation should differ from the normal default new-w
 
 Confirm the selected adapter in the error details and compare it with the support matrix. Do not expect Arashi to open a window as a fallback. For WezTerm, run from a context with an exact pane. For Herdr, run inside an active workspace. For Kitty, use the managed remote-control workflow rather than an unmanaged Kitty process.
 
+### Rex cannot verify the invoking pane
+
+Run `command -v rex` inside the invoking Rex pane. Confirm that `TERM_PROGRAM=rex` and that Rex supplied a full, live `REX_BLOCK` ID. See [Check the invoking pane](/workflows/rex/#check-the-invoking-pane) for session inspection and recovery steps.
+
 ### A supported tab fails to launch
 
 Treat `LAUNCH_FAILED` separately from `TAB_DISPOSITION_UNSUPPORTED`. Check the selected application's version, target/session evidence, automation permissions, and local socket or remote-control access. Retrying without `--tab` is a deliberate user choice, not an automatic Arashi fallback.
@@ -148,4 +153,5 @@ Check nested managed-context markers first. Ghostty containing tmux must select 
 - [Herdr workflow](/workflows/herdr/)
 - [cmux workflow](/workflows/cmux/)
 - [Kitty workflow](/workflows/kitty/)
+- [Rex workflow](/workflows/rex/)
 - [Scripts and CI](/workflows/automation/)

@@ -267,4 +267,5 @@ Missing sources are skipped with a visible non-fatal outcome. Arashi never overw
 - [Herdr workflow guide](/workflows/herdr/)
 - [cmux workflow guide](/workflows/cmux/)
 - [Kitty workflow guide](/workflows/kitty/)
+- [Rex workflow guide](/workflows/rex/)
 - [Launching](/reference/launching/)
