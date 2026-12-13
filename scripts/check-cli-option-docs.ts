@@ -36,9 +36,9 @@ const semanticRequirements = new Map<string, string[]>([
       "`--launch` force launch behavior while preserving a configured named launcher",
       "`--ignore-configured-launcher` ignore a configured named launcher without erasing configured or contextual launch behavior",
       "`--launch --ignore-configured-launcher` requests generic automatic launch",
-      "`--launch` preserves configured `sesh` or `herdr`",
+      "`--launch` preserves configured `sesh`, `herdr`, or `rex`",
       "configured `auto`, `cd`, or `launch` behavior remains unchanged",
-      "configured `sesh` or `herdr` keeps launch behavior but uses automatic launcher resolution",
+      "configured `sesh`, `herdr`, or `rex` keeps launch behavior but uses automatic launcher resolution",
       "`--cd` conflicts with `--launch`, `--tab`, and every explicit launcher selector",
       "Deprecated compatibility spellings",
       "`--no-cd` maps to `--launch`",
@@ -486,7 +486,7 @@ function checkContract(): void {
       launchPreservesConfiguredLauncher: true,
       ignoreConfiguredLauncher: {
         preserveBehaviorModes: ["auto", "cd", "launch"],
-        namedLaunchModesBecomeAutomatic: ["sesh", "herdr"]
+        namedLaunchModesBecomeAutomatic: ["sesh", "herdr", "rex"]
       },
       cdConflicts: ["launch", "tab", "explicit-launcher"],
       explicitLauncherWithTabAuthoritative: true,
@@ -495,9 +495,9 @@ function checkContract(): void {
       t3: {
         options: ["--t3", "--prompt-file", "--permission", "--t3-base-dir", "--t3-cli", "--t3-provider", "--t3-model", "--t3-effort", "--t3-intent"],
         requiresExplicitT3: true,
-        conflicts: ["--cd", "--launch", "--no-cd", "--tab", "--tmux", "--sesh", "--herdr", "--vscode", "--cursor", "--kiro"],
+        conflicts: ["--cd", "--launch", "--no-cd", "--tab", "--tmux", "--sesh", "--herdr", "--rex", "--vscode", "--cursor", "--kiro"],
         redundantOptOuts: ["--ignore-configured-launcher", "--no-default-launch"],
-        configuredModesBypassed: ["auto", "cd", "launch", "sesh", "herdr"],
+        configuredModesBypassed: ["auto", "cd", "launch", "sesh", "herdr", "rex"],
         intent: { default: "default", grammar: "[A-Za-z0-9][A-Za-z0-9._-]{0,63}", caseSensitive: true, acceptedRetry: "saved-success-no-submission", newSession: "distinct-intent-after-reconciliation" },
         initialPermission: "full-access",
         retryOmission: "receipt-pinned",

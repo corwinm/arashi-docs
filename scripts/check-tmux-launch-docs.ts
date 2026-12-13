@@ -14,10 +14,10 @@ const sourceRequirements: Requirement[] = [
       "plain tmux window",
       "non-empty `TMUX`",
       "per-invocation-only",
-      "auto | cd | launch | sesh | herdr",
+      "auto | cd | launch | sesh | herdr | rex",
       "`--tmux` + `--launch`",
       "`--tmux` + `--ignore-configured-launcher`",
-      "`--tmux` conflicts with `--cd`, `--sesh`, `--herdr`, `--vscode`, `--cursor`, and `--kiro`",
+      "`--tmux` conflicts with `--cd`, `--sesh`, `--herdr`, `--rex`, `--vscode`, `--cursor`, and `--kiro`",
       "does not fall back",
       "`launch` mode label",
       "one JSON document",
@@ -32,10 +32,10 @@ const sourceRequirements: Requirement[] = [
       "plain tmux window",
       "non-empty `TMUX`",
       "per-invocation-only",
-      "auto | sesh | herdr",
+      "auto | sesh | herdr | rex",
       "`--tmux` + `--no-launch`",
       "`--tmux` + `--no-switch`",
-      "`--tmux` conflicts with `--sesh` and `--herdr`",
+      "`--tmux` conflicts with `--sesh`, `--herdr`, and `--rex`",
       "before creating worktrees or running create hooks",
       "does not fall back",
       "preserves the successfully created worktrees",
@@ -74,7 +74,7 @@ const generatedRequirements: Requirement[] = [
       "`aw create --tmux`",
       "per-invocation",
       "configured `auto`",
-      "Explicit `--tmux`, `--sesh`, or `--herdr` wins",
+      "Explicit `--tmux`, `--sesh`, `--herdr`, or `--rex` wins",
       "[tmux and sesh workflow Markdown](https://arashi.haphazard.dev/workflows/tmux-and-sesh.md)"
     ]
   },
@@ -122,7 +122,7 @@ function checkConfigurationContract(): void {
 
   try {
     const contract = JSON.parse(raw) as { modes?: unknown };
-    const expectedModes = ["auto", "cd", "launch", "sesh", "herdr"];
+    const expectedModes = ["auto", "cd", "launch", "sesh", "herdr", "rex"];
     if (JSON.stringify(contract.modes) !== JSON.stringify(expectedModes)) {
       errors.push("contracts/switch-config.json must keep the switch mode vocabulary unchanged");
     }

@@ -18,7 +18,7 @@ Arashi owns Git worktrees. Your development tool owns the context where you work
 | [Herdr](/workflows/herdr/) | Persistent workspaces with Git provenance |
 | [cmux](/workflows/cmux/) | cmux-managed terminals |
 | [Kitty](/workflows/kitty/) | Reusable live Kitty tabs |
-| [Rex](/workflows/rex/) | Open a focused tab in the invoking session with `--tab` |
+| [Rex](/workflows/rex/) | Open a fresh session with `--rex` or a focused tab with `--tab` |
 | [T3 Code](/workflows/t3-code/) | A separate agent task in a coordinated workspace |
 | Ordinary terminal | New windows or current-shell navigation |
 

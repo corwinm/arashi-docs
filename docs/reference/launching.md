@@ -40,7 +40,7 @@ For `switch`, explicit tab intent overrides configured or contextual parent-shel
 
 Outside tab requests, `--launch --ignore-configured-launcher` is the exact generic automatic-launch combination.
 
-For `create`, create tab implies launch and switch and bypasses configured launcher defaults, using automatic contextual launcher resolution unless `--tmux`, `--sesh`, or `--herdr` explicitly selects the adapter. It wins over `--no-launch` and `--no-switch`; redundant positive `--launch` and `--switch` remain compatible. Explicit launcher selectors still choose the adapter, while `--tab` chooses that adapter's disposition.
+For `create`, create tab implies launch and switch and bypasses configured launcher defaults, using automatic contextual launcher resolution unless `--tmux`, `--sesh`, `--herdr`, or `--rex` explicitly selects the adapter. It wins over `--no-launch` and `--no-switch`; redundant positive `--launch` and `--switch` remain compatible. Explicit launcher selectors still choose the adapter, while `--tab` chooses that adapter's disposition.
 
 ## Managed Context Precedence
 
@@ -54,7 +54,7 @@ Managed contexts outrank their containing terminals for both the default disposi
 | Managed Kitty | Exact managed worktree session/tab | Exact managed worktree tab |
 | Bare supported native terminal | Native new window | Native tab adapter |
 
-Nested tmux remains authoritative over Herdr, cmux, Kitty, and its containing terminal. In an active Herdr environment without tmux, explicit tab uses the active Herdr workspace rather than the containing Ghostty window. cmux creates its workspace / vertical tab in the active cmux session rather than launching standalone Ghostty.
+During automatic resolution, nested tmux remains authoritative over Herdr, cmux, Kitty, and its containing terminal. In an active Herdr environment without tmux, explicit tab uses the active Herdr workspace rather than the containing Ghostty window. cmux creates its workspace / vertical tab in the active cmux session rather than launching standalone Ghostty.
 
 ## Support Matrix
 
@@ -63,7 +63,7 @@ Nested tmux remains authoritative over Herdr, cmux, Kitty, and its containing te
 | Launcher or context | Default independent launch | Explicit tab | Required target evidence |
 | --- | --- | --- | --- |
 | Windows Terminal | New window | True tab | Current window/profile when available |
-| Rex | Normal automatic launch, no Rex session creation | Focused tab in the invoking session | `TERM_PROGRAM=rex`, full live `REX_BLOCK` and `rex` on PATH |
+| Rex | Fresh Rex session with `--rex` or a named Rex default | Focused tab in the invoking session, including `--rex --tab` | Full live `REX_BLOCK` and `rex` on PATH. Sessions require a verified app and Remote Control. Automatic tabs require `TERM_PROGRAM=rex` |
 | WezTerm | New window | True tab | Current exact pane for tab targeting |
 | managed Kitty | Exact managed session/tab | Managed tab | Managed remote-control identity |
 | tmux / sesh | tmux window or sesh-managed session | Managed tab equivalent | Active tmux/session evidence |
@@ -112,12 +112,12 @@ For `create`, knowable unsupported combinations are resolved after authoritative
 
 If a supported runtime launch fails after creation, Arashi reports the launch failure and preserves the created worktrees. It does not roll back successful Git creation or fall through to a window or different launcher.
 
-## Configuration Does Not Change
+## Configure a launcher
 
-The configuration vocabulary is unchanged. There is no persisted `tab`, launch-disposition field, or new mode value:
+Set a named launcher such as `rex` to opt into sessions. Tab requests are never persisted.
 
-- `defaults.switch.mode`: `auto | cd | launch | sesh | herdr`
-- `defaults.create.launch`: `none | auto | sesh | herdr`
+- `defaults.switch.mode`: `auto | cd | launch | sesh | herdr | rex`
+- `defaults.create.launch`: `none | auto | sesh | herdr | rex`
 
 Use `--tab` only when one invocation should differ from the normal default new-window or independent-session behavior.
 
