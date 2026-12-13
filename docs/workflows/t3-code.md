@@ -131,7 +131,7 @@ aw create feature-auth-refresh --conflict REUSE_EXISTING \
   --t3-provider codex --t3-model gpt-6.1-sol --t3-effort medium
 ```
 
-Arashi records handoff progress to prevent duplicate tasks. A retry reuses recorded project/thread identifiers and the saved model selection. Conflicting flags or Arashi preferences require reconciliation; changes to T3 defaults do not replace the saved selection. If acceptance is uncertain, a retry can confirm the recorded message but never submits that task again. A successful receipt blocks another handoff.
+Arashi records handoff progress to prevent duplicate tasks. A retry reuses recorded project/thread identifiers and the saved model selection. Conflicting flags or Arashi preferences require reconciliation; changes to T3 defaults do not replace the saved selection. If the project creation reply was lost, a retry may start the task once T3 confirms the saved project ID at the exact checkout. If acceptance is uncertain, a retry can confirm the recorded message but never submits that task again. A successful receipt blocks another handoff.
 
 Follow the reported recovery instructions and inspect the reported thread before removing any receipt or lock. Confirm an interrupted process has stopped and the original task was never accepted before clearing only the exact reported recovery files. Never clear recovery files for other workspaces or repeat a successfully dispatched task.
 
@@ -143,7 +143,9 @@ The adapter accepts stable T3 releases from 0.1.15 onward when the CLI and serve
 
 Upgrade both components together, then run `t3 --version` and `aw doctor --t3`. Arashi uses the exact parent checkout as the T3 project root and explicitly selects the root even when the project defaults to a new worktree. A single launch request includes the first message and permission. If the response is lost, retry the same intent to check the saved thread and user message IDs. Older receipts still prevent duplicate tasks and require manual reconciliation.
 
-On macOS, the 0.1.15 CLI and server passed preview and create dry-run. Authenticated reads and project creation were checked on a disposable server. Launch and recovery were tested with fixtures. Live provider execution remains unverified for protocol 2.
+Avoid the T3 scratch root. T3 allocates a separate folder there, so Arashi blocks the handoff. Arashi also rejects permissions above a managed policy limit and provider mode options that could bypass requested approvals. Choose another checkout or a compatible provider instead of increasing permissions.
+
+On macOS, matching 0.1.15 components passed preview and create dry-run. On a disposable server, Codex completed one live task each through `create` and `switch` with `approval-required`. Repeating the accepted switch intent returned the original thread with one run. Lost replies and interrupted submissions were tested with fixtures.
 
 ## Related
 
