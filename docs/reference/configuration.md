@@ -155,8 +155,8 @@ Set shared workspace defaults when the team wants the same behavior. Put persona
 ```
 
 - `defaults.create.switch` selects the new primary worktree after creation.
-- `defaults.create.launch` accepts `none | auto | sesh | herdr`.
-- `defaults.switch.mode` accepts `auto | cd | launch | sesh | herdr`.
+- `defaults.create.launch` accepts `none | auto | sesh | herdr | rex`.
+- `defaults.switch.mode` accepts `auto | cd | launch | sesh | herdr | rex`.
 
 Editor integrations use their own matching scope under `defaults.editors.<editor>.create`. Install [shell integration](/commands/shell/) when `auto` or `cd` should change the current shell directory.
 

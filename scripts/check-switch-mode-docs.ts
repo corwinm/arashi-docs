@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const modeVocabulary = "auto | cd | launch | sesh | herdr";
+const modeVocabulary = "auto | cd | launch | sesh | herdr | rex";
 const autoOrder = "tmux → Herdr → cmux → integrated IDE → Kitty → parent-shell `cd` → terminal/platform fallback";
 
 const sourceRequirements = new Map<string, string[]>([
@@ -14,7 +14,7 @@ const sourceRequirements = new Map<string, string[]>([
       "--launch",
       "--ignore-configured-launcher",
       "Deprecated compatibility spellings",
-      "`--tmux` conflicts with `--cd`, `--sesh`, `--herdr`, `--vscode`, `--cursor`, and `--kiro`"
+      "`--tmux` conflicts with `--cd`, `--sesh`, `--herdr`, `--rex`, `--vscode`, `--cursor`, and `--kiro`"
     ]
   ],
   [
@@ -95,7 +95,7 @@ function checkStructuredContract(): void {
     const expected = {
       schemaVersion: 1,
       canonicalField: "defaults.switch.mode",
-      modes: ["auto", "cd", "launch", "sesh", "herdr"],
+      modes: ["auto", "cd", "launch", "sesh", "herdr", "rex"],
       absentMode: "launch",
       autoOrder: ["tmux", "herdr", "cmux", "ide", "kitty", "cd", "platform"],
       legacyFields: [

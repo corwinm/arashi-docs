@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const modes = ["none", "auto", "sesh", "herdr"];
-const modeVocabulary = "none | auto | sesh | herdr";
+const modes = ["none", "auto", "sesh", "herdr", "rex"];
+const modeVocabulary = "none | auto | sesh | herdr | rex";
 
 const sourceRequirements = new Map<string, string[]>([
   [
@@ -10,7 +10,7 @@ const sourceRequirements = new Map<string, string[]>([
     [
       modeVocabulary,
       "launch implies switch",
-      "`--sesh` or `--herdr`",
+      "`--sesh`, `--herdr`, or `--rex`",
       "`--launch` selects `auto`",
       "`--no-launch` selects `none`",
       "configured launch",
@@ -164,7 +164,7 @@ function checkStructuredContract(): void {
         "opposite-explicit-launchers",
         "invalid-values"
       ],
-      jsonRestrictedModes: ["auto", "sesh", "herdr"],
+      jsonRestrictedModes: ["auto", "sesh", "herdr", "rex"],
       failurePreservesCreatedWorktrees: true
     };
 
