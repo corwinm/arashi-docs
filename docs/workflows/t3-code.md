@@ -182,7 +182,8 @@ On macOS, matching 0.1.15 components passed preview and create dry-run. On a dis
 | Standalone create and inspection | Real temporary Git checkout with simulated T3 transport |
 | Lost reply, lock preservation and missing message | Protocol 2 fixtures only |
 | Hosted target and browser failure | Link construction and simulated opener failure only |
-| Linux, Windows, connected mobile and other providers | Live validation pending |
+| Linux x86_64, T3 0.1.16 | Local inspection and standalone dry-run passed. No branch, worktree or receipt was created. Authenticated readiness verified cleanup and reported `T3_PROVIDER_AMBIGUOUS` even with `--t3-provider codex`. Session counts stayed at zero before and after. No provider task ran. |
+| Windows, connected mobile and other providers | Live validation pending |
 | Existing-thread turns | Unsupported |
 
 ## Related
