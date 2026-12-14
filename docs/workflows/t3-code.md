@@ -141,7 +141,9 @@ For automation, `--json` returns handoff stages at `data.t3Handoff`, or `error.d
 
 The adapter accepts stable T3 releases from 0.1.15 onward when the CLI and server versions match and the environment provides orchestration protocol 2 with the required authentication and model catalog. Compatibility is checked during each handoff. Nightly/prerelease builds and incompatible protocols are rejected.
 
-Upgrade both components together, then run `t3 --version` and `aw doctor --t3`. Arashi uses the exact parent checkout as the T3 project root and explicitly selects the root even when the project defaults to a new worktree. A single launch request includes the first message and permission. If the response is lost, retry the same intent to check the saved thread and user message IDs. Older receipts still prevent duplicate tasks and require manual reconciliation.
+Upgrade both components together, then run `t3 --version` and `aw doctor --t3`. `aw create --t3` uses the newly created parent checkout as the T3 project root. [`aw switch --t3`](/commands/switch/#hand-off-to-t3-code) uses the exact checkout you select, including a child or standalone checkout. Both commands launch at that root even when the T3 project defaults to a new worktree.
+
+A single launch request includes the first message and permission. If the response is lost, retry the same intent to check the saved thread and user message IDs. Older receipts still prevent duplicate tasks and require manual reconciliation.
 
 Avoid the T3 scratch root. T3 allocates a separate folder there, so Arashi blocks the handoff. Arashi also rejects permissions above a managed policy limit and provider mode options that could bypass requested approvals. Choose another checkout or a compatible provider instead of increasing permissions.
 
