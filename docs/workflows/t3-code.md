@@ -64,7 +64,7 @@ aw create feature-auth-refresh --t3 --prompt-file task.md
 
 Make the task self-contained: include the objective, accepted decisions, relevant issue or file links, and completion expectations such as tests and documentation. Arashi does not infer conversation history.
 
-Include the coordinating parent repository when using repository filters. T3 uses the exact created parent or standalone checkout without creating another worktree. When using `--move-changes`, all attempted moves must succeed before the task starts.
+Include the coordinating parent repository when using repository filters. T3 uses the exact created parent or standalone checkout without creating another worktree. Standalone T3 create rejects `--move-changes`. In configured mode with `--move-changes`, all attempted moves must succeed before the task starts.
 
 Use `--dry-run` to preview creation. It checks the CLI version and read-only runtime metadata without creating a session, worktrees, or a task. Authentication and live model validation happen during the actual handoff.
 
@@ -147,7 +147,7 @@ For a nondefault profile, repeat `--t3-base-dir` and `--t3-cli` explicitly durin
 - **Submitting or legacy** — keep all evidence. Missing messages, inaccessible projects and stale history cannot establish that sending is safe.
 - **Accepted or message confirmed** — do not resubmit. Return to the saved thread even if opening a client failed.
 
-Standalone create leaves the checkout in place after a dispatch failure. Inspect it before any further action. For the original intent use `--conflict REUSE_EXISTING` with the same create arguments. Arashi requires the original create receipt and branch, skips creation hooks and checks the saved submission phase. Never bypass a blocking receipt with switch. If preflight failed before creation, fix the prerequisite and repeat create.
+Standalone create leaves the checkout in place after a dispatch failure. Inspect it before any further action. For the original intent use `--conflict REUSE_EXISTING` with the same create arguments. Arashi requires the original checkout identity, create receipt and branch, skips creation hooks and checks the saved submission phase. Never bypass a blocking receipt with switch. If preflight failed before creation, fix the prerequisite and repeat create.
 
 ### Open a thread
 
