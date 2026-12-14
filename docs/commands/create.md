@@ -46,7 +46,7 @@ aw create <branch> [options]
 - `--no-progress` hide progress indicators.
 - `-n, --dry-run` generate a plan without creating worktrees.
 - `--move-changes` move compatible uncommitted changes from the current workspace into the new worktree after create.
-- `--t3 [task]` hand the exact created parent workspace and an optional inline task to a new T3 Code thread.
+- `--t3 [task]` hand the exact created parent or standalone checkout and an optional inline task to a new T3 Code thread.
 - `--t3-provider <id>`, `--t3-model <model>`, and `--t3-effort <effort>` choose supported catalog settings; `--t3-base-dir <path>` and `--t3-cli <path>` select the installed official local environment/CLI. All require `--t3`.
 - `--prompt-file <path>` read a multiline UTF-8 T3 task file; requires `--t3` without an inline task.
 - `--permission <mode>` set T3 access to `approval-required`, `auto-accept-edits`, or `full-access` (default).
@@ -112,7 +112,7 @@ aw create feature-auth-refresh --t3 --prompt-file task.md --permission approval-
 
 ## Hand off to T3 Code
 
-Use `--t3` in a configured workspace to start a new T3 thread in the created parent checkout:
+Use `--t3` to start a new T3 thread in the created parent or standalone checkout. Add `--t3-open` to request the hosted thread link in the default browser after acceptance.
 
 ```bash
 aw create feature-auth-refresh --t3 --prompt-file task.md
@@ -211,7 +211,7 @@ Missing sources are skipped with a visible non-fatal outcome. Arashi never overw
 ## Notes
 
 - In standalone mode, `create` makes one worktree under the effective user or built-in worktree root from either the main or a linked worktree. In-repository destinations must be effectively ignored before mutation; external absolute user roots are repository-qualified instead. Repository/group filters and interactive multi-repository selection are rejected. See the [One Repository](/getting-started/standalone/).
-- T3 handoff requires configured mode and the coordinating parent repository; ordinary create remains independent of T3, Node.js, its server, and credentials.
+- T3 handoff supports standalone mode and requires the parent in configured mode. Ordinary create remains independent of T3, Node.js, its server, and credentials.
 - `create` validates branch names and repository readiness.
 - Configured create runs workspace `pre-create` once before branch/worktree mutation, then each repository's retained-name `pre-create.<repo>` after Git worktree creation and before configured file materialization/setup, followed by `post-create.<repo>`. Workspace `post-create` runs once after coordinated Git creation and before move-changes or switch/launch handling. Repository hooks run in the new child worktree; workspace hooks run at the workspace root.
 - Any create-hook validation failure, timeout, or nonzero exit fails create and enters the owned Git rollback boundary. Configured-create human results summarize the complete hook outcome ledger with status counts and per-failure details; JSON results preserve every outcome record. Rollback warnings remain visible in the applicable result. See the [Lifecycle Hooks reference](/reference/hooks/) for scope, environment, platform, timeout, and outcome details.

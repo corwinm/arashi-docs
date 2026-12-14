@@ -50,7 +50,7 @@ aw doctor [options]
 - `--t3-model <slug-or-alias>` select a catalog model slug or alias.
 - `--t3-effort <catalog-value>` select a supported catalog effort value.
 
-All T3-specific options, including `--path`, require `--t3`. Doctor accepts no positional arguments.
+Use `--t3` for readiness or `--t3-handoffs --path ROOT` for receipt inspection. Only the latter accepts `--t3-reconcile`. Doctor accepts no positional arguments.
 
 ## Examples
 
@@ -209,3 +209,7 @@ When `ok` is `false`, findings and summary counts are included in the structured
 - [prune](/commands/prune/) for stale Git worktree metadata.
 - [shell](/commands/shell/) for shell integration setup.
 - [update](/commands/update/) for CLI update checks.
+
+## Inspect T3 receipts
+
+Use `aw doctor --t3-handoffs --path /path/to/checkout` separately from readiness. Add `--json` for lock, branch, intent, phase, identifiers and recovery actions. Add `--t3-reconcile` to authorize temporary administrative authentication and read saved evidence. Only this live mode accepts optional `--t3-base-dir` and `--t3-cli` overrides for inspection. See [handoff recovery](/workflows/t3-code/#inspect-a-handoff). No task is sent and no recovery file is removed.
