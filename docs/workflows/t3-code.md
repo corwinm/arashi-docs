@@ -173,20 +173,21 @@ Avoid the T3 scratch root. T3 allocates a separate folder there, so Arashi block
 
 On macOS, matching 0.1.15 components passed preview and create dry-run. On a disposable server, Codex completed one live task each through `create` and `switch` with `approval-required`. Repeating the accepted switch intent returned the original thread with one run. Lost replies and interrupted submissions were tested with fixtures.
 
+## Validation matrix
+
+| Scenario | Evidence |
+| --- | --- |
+| macOS, Codex, approval required | Prior live coordinated create and switch on 0.1.15, including accepted switch replay |
+| macOS arm64, T3 0.1.16 | Live preview and standalone dry-run passed. Authenticated reconciliation left a synthetic missing-project receipt unchanged and unverified. Readiness reported an ambiguous provider. Temporary session count returned to zero. No provider task ran. |
+| Standalone create and inspection | Real temporary Git checkout with simulated T3 transport |
+| Lost reply, lock preservation and missing message | Protocol 2 fixtures only |
+| Hosted target and browser failure | Link construction and simulated opener failure only |
+| Linux, Windows, connected mobile and other providers | Live validation pending |
+| Existing-thread turns | Unsupported |
+
 ## Related
 
 - [create command](/commands/create/#hand-off-to-t3-code)
 - [switch command](/commands/switch/#hand-off-to-t3-code)
 - [Agents and specifications](/workflows/agents-and-specs/)
 - [Integrations](/workflows/environment-integrations/)
-
-## Validation matrix
-
-| Scenario | Evidence |
-| --- | --- |
-| macOS, Codex, approval required | Prior live coordinated create and switch on 0.1.15, including accepted switch replay |
-| Standalone create and inspection | Real temporary Git checkout with simulated T3 transport |
-| Lost reply, lock preservation and missing message | Protocol 2 fixtures only |
-| Hosted target and browser failure | Link construction and simulated opener failure only |
-| Linux, Windows, connected mobile and other providers | Live validation pending |
-| Existing-thread turns | Unsupported |
