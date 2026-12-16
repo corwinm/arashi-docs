@@ -142,7 +142,7 @@ aw doctor --t3-handoffs --path /path/to/checkout --t3-reconcile --json
 
 For a nondefault profile, repeat `--t3-base-dir` and `--t3-cli` explicitly during reconciliation. Inspection leaves receipts and locks unchanged. A successful read can report unresolved evidence.
 
-Before downgrading Arashi, reconcile unfinished standalone create handoffs or keep a CLI that supports standalone T3 create available for recovery. Older versions can block switch on an unfinished receipt while rejecting the original create command. Preserve the receipt. Reconciliation exits with an error if Arashi cannot verify removal of its temporary session.
+Before downgrading Arashi, complete recovery for every unfinished standalone create handoff. If any handoff remains unresolved, keep a CLI that supports standalone T3 create available until recovery is complete. Reconciliation only reads evidence and leaves the receipt unchanged. Older versions can block switch on an unfinished receipt while rejecting the original create command. Preserve the receipt. Reconciliation exits with an error if Arashi cannot verify removal of its temporary session.
 
 - **Locked** — preserve the lock. Verify the owner has stopped and reconcile the selected receipt before any manual intervention. Age alone proves nothing.
 - **Preparing** — a retry of the original intent may dispatch. Keep the same task, permission and selection. A confirmed project alone does not prove task acceptance.
