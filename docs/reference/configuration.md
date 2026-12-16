@@ -162,6 +162,8 @@ Editor integrations use their own matching scope under `defaults.editors.<editor
 
 ## T3 Code preferences
 
+Standalone create and switch use personal defaults without writing a workspace file. Handoff inspection is separate. For live reconciliation, select a nondefault CLI or profile explicitly.
+
 Set `defaults.t3` in the personal user file or shared workspace configuration for initial `aw create --t3` and `aw switch --t3` handoffs, and for `aw doctor --t3` diagnostics. The command overrides below apply to all three commands. Doctor resolves workspace preferences from the selected checkout's configuration context. Same-intent switch retries retain their saved settings; omitted flags do not resolve new defaults.
 
 ```json

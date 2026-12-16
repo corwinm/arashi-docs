@@ -6,11 +6,11 @@ sidebar:
   hidden: false
 ---
 
-Start a T3 Code thread in a new coordinated workspace with `aw create --t3`, or an existing checkout with `aw switch --t3`. Create makes the worktrees; switch reuses the selected checkout without creating or moving anything. Your original conversation stays in its current checkout. Arashi starts the task but does not monitor or complete it.
+Start a T3 Code thread in a new coordinated or standalone checkout with `aw create --t3`, or an existing checkout with `aw switch --t3`. Create makes the worktrees; switch reuses the selected checkout without creating or moving anything. Your original conversation stays in its current checkout. Arashi starts the task but does not monitor or complete it.
 
 ## Set up T3 Code
 
-Run Arashi on the host containing your repositories and a running local T3 environment. Creating a coordinated workspace requires configured Arashi; switching to an existing checkout also supports standalone repositories. You need matching supported T3 CLI and server versions. See [Compatibility](#compatibility) for adapter requirements.
+Run Arashi on the host containing your repositories and a running local T3 environment. Both commands support standalone repositories. You need matching supported T3 CLI and server versions. See [Compatibility](#compatibility) for adapter requirements.
 
 Install a compatible release from the [official T3 releases](https://github.com/pingdotgg/t3code/releases) and check the CLI:
 
@@ -51,7 +51,7 @@ Use `--repos` for child-only selection or `--all` for both scopes in configured 
 
 ## Start a task
 
-To create a new coordinated workspace:
+For standalone create, use an ordinary non-bare repository with an existing worktrees directory (normally `.worktrees`) or a linked worktree. Ignore the destination in Git when it is inside the repository. Run from the main or linked checkout. Paths resolve from the main checkout using personal worktree and `defaults.t3` settings. No initialization or saved preference change is needed. Bare roots and bare-backed layouts are unsupported in standalone mode. In configured mode, include the coordinating parent.
 
 Supply exactly one prompt, either inline or through a nonempty UTF-8 file:
 
@@ -64,7 +64,7 @@ aw create feature-auth-refresh --t3 --prompt-file task.md
 
 Make the task self-contained: include the objective, accepted decisions, relevant issue or file links, and completion expectations such as tests and documentation. Arashi does not infer conversation history.
 
-Include the coordinating parent repository when using repository filters. T3 uses the exact created parent checkout without creating another worktree. When using `--move-changes`, all attempted moves must succeed before the task starts.
+Include the coordinating parent repository when using repository filters. T3 uses the exact created parent or standalone checkout without creating another worktree. Standalone T3 create rejects `--move-changes`. In configured mode with `--move-changes`, all attempted moves must succeed before the task starts.
 
 Use `--dry-run` to preview creation. It checks the CLI version and read-only runtime metadata without creating a session, worktrees, or a task. Authentication and live model validation happen during the actual handoff.
 
@@ -131,6 +131,32 @@ aw create feature-auth-refresh --conflict REUSE_EXISTING \
   --t3-provider codex --t3-model gpt-6.1-sol --t3-effort medium
 ```
 
+### Inspect a handoff
+
+Run these commands on the host with the exact checkout root. The first reads local state. The second also authorizes a temporary administrative session to compare the saved environment, project root, thread and user message with T3.
+
+```bash
+aw doctor --t3-handoffs --path /path/to/checkout
+aw doctor --t3-handoffs --path /path/to/checkout --t3-reconcile --json
+```
+
+For a nondefault profile, repeat `--t3-base-dir` and `--t3-cli` explicitly during reconciliation. Inspection leaves receipts and locks unchanged. A successful read can report unresolved evidence.
+
+Before downgrading Arashi, complete recovery for every unfinished standalone create handoff. If any handoff remains unresolved, keep a CLI that supports standalone T3 create available until recovery is complete. Reconciliation only reads evidence and leaves the receipt unchanged. Older versions can block switch on an unfinished receipt while rejecting the original create command. Preserve the receipt. Reconciliation exits with an error if Arashi cannot verify removal of its temporary session.
+
+- **Locked** — preserve the lock. Verify the owner has stopped and reconcile the selected receipt before any manual intervention. Age alone proves nothing.
+- **Preparing** — a retry of the original intent may dispatch. Keep the same task, permission and selection. A confirmed project alone does not prove task acceptance.
+- **Submitting or legacy** — keep all evidence. Missing messages, inaccessible projects and stale history cannot establish that sending is safe.
+- **Accepted or message confirmed** — do not resubmit. Return to the saved thread even if opening a client failed.
+
+Standalone create leaves the checkout in place after a dispatch failure. Inspect it before any further action. For the original intent use `--conflict REUSE_EXISTING` with the same create arguments. Arashi requires the original checkout identity, create receipt and branch, skips creation hooks and checks the saved submission phase. Never bypass a blocking receipt with switch. If preflight failed before creation, fix the prerequisite and repeat create.
+
+### Open a thread
+
+Accepted handoffs include a hosted T3 link scoped to the environment and thread. Check the accompanying project ID. Add `--t3-open` to create or switch to ask the host browser to open the link. This sends the identifiers to T3's hosted app. The JSON field `navigation.reveal` reports `skipped`, `requested`, `failed` or `unavailable`. A request does not confirm selection. The native launch itself remains headless. On mobile, open the link in a client connected to the same environment or select the saved identifiers manually. Opening a link never sends another turn. Arashi cannot submit to an existing thread.
+
+### Retry safely
+
 Arashi records handoff progress to prevent duplicate tasks. A retry reuses recorded project/thread identifiers and the saved model selection. Conflicting flags or Arashi preferences require reconciliation; changes to T3 defaults do not replace the saved selection. If a checkout check or launch ticket request fails before submission, correct the problem and retry the same intent. If the project creation reply was lost, a retry may start the task once T3 confirms the saved project ID at the exact checkout. If acceptance is uncertain, a retry can confirm the recorded message but never submits that task again. A successful receipt blocks another handoff.
 
 Follow the reported recovery instructions and inspect the reported thread before removing any receipt or lock. Confirm an interrupted process has stopped and the original task was never accepted before clearing only the exact reported recovery files. Never clear recovery files for other workspaces or repeat a successfully dispatched task.
@@ -141,13 +167,26 @@ For automation, `--json` returns handoff stages at `data.t3Handoff`, or `error.d
 
 The adapter accepts stable T3 releases from 0.1.15 onward when the CLI and server versions match and the environment provides orchestration protocol 2 with the required authentication and model catalog. Compatibility is checked during each handoff. Nightly/prerelease builds and incompatible protocols are rejected.
 
-Upgrade both components together, then run `t3 --version` and `aw doctor --t3`. `aw create --t3` uses the newly created parent checkout as the T3 project root. [`aw switch --t3`](/commands/switch/#hand-off-to-t3-code) uses the exact checkout you select, including a child or standalone checkout. Both commands launch at that root even when the T3 project defaults to a new worktree.
+Upgrade both components together, then run `t3 --version` and `aw doctor --t3`. `aw create --t3` uses the newly created parent or standalone checkout as the T3 project root. [`aw switch --t3`](/commands/switch/#hand-off-to-t3-code) uses the exact checkout you select, including a child or standalone checkout. Both commands launch at that root even when the T3 project defaults to a new worktree.
 
 A single launch request includes the first message and permission. If the response is lost, retry the same intent to check the saved thread and user message IDs. Older receipts still prevent duplicate tasks and require manual reconciliation.
 
 Avoid the T3 scratch root. T3 allocates a separate folder there, so Arashi blocks the handoff. Arashi also rejects permissions above a managed policy limit and provider mode options that could bypass requested approvals. Choose another checkout or a compatible provider instead of increasing permissions.
 
 On macOS, matching 0.1.15 components passed preview and create dry-run. On a disposable server, Codex completed one live task each through `create` and `switch` with `approval-required`. Repeating the accepted switch intent returned the original thread with one run. Lost replies and interrupted submissions were tested with fixtures.
+
+## Validation matrix
+
+| Scenario | Evidence |
+| --- | --- |
+| macOS, Codex, approval required | Prior live coordinated create and switch on 0.1.15, including accepted switch replay |
+| macOS arm64, T3 0.1.16 | Live preview and standalone dry-run passed. Authenticated reconciliation left a synthetic missing-project receipt unchanged and unverified. Readiness reported an ambiguous provider. Temporary session count returned to zero. No provider task ran. |
+| Standalone create and inspection | Real temporary Git checkout with simulated T3 transport |
+| Lost reply, lock preservation and missing message | Protocol 2 fixtures only |
+| Hosted target and browser failure | Link construction and simulated opener failure only |
+| Linux x86_64, T3 0.1.16 | Local inspection and standalone dry-run passed. No branch, worktree or receipt was created. Authenticated readiness verified cleanup and reported `T3_PROVIDER_AMBIGUOUS` even with `--t3-provider codex`. Session counts stayed at zero before and after. No provider task ran. |
+| Windows, connected mobile and other providers | Live validation pending |
+| Existing-thread turns | Unsupported |
 
 ## Related
 
