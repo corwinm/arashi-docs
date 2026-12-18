@@ -35,7 +35,7 @@ aw create <branch> [options]
 - `--no-launch` disable configured create launch defaults for one invocation.
 - `--tab` launch the primary created worktree as a tab in the selected supported context (implies launch and switch).
 - `--tmux` force a new plain tmux window after creation (implies launch and target selection).
-- `--sesh` launch the primary worktree with [sesh](/workflows/sesh/) in tmux or local Rex (2.36+ and Remote Control).
+- `--sesh` launch the primary worktree with [sesh](/workflows/sesh/) in tmux or local Rex (Rex requires sesh 2.36+ within 2.x, the Rex CLI on PATH and Remote Control).
 - `--rex` open a fresh [Rex session](/workflows/rex/) for the primary worktree (implies launch and switch). Use `--rex --tab` for a native tab. Conflicts with other explicit launchers.
 - `--herdr` open or focus the primary created worktree in Herdr (implies launch behavior).
 - `--conflict <strategy>` preselect conflict handling (`ABORT`, `REUSE_EXISTING`).
