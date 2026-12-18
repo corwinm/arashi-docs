@@ -40,7 +40,7 @@ aw switch --sesh feature-auth
 aw create feature-auth --sesh
 ```
 
-This requires the `sesh` binary and an active tmux environment. To make it the default, use `mode: "sesh"` for switch and `launch: "sesh"` for create. A named sesh default bypasses automatic context detection and does not fall back on failure.
+Inside tmux this requires the `sesh` binary. Outside tmux, [sesh](/workflows/sesh/) also supports local [Rex](/workflows/rex/) sessions. To make it the default, use `mode: "sesh"` for switch and `launch: "sesh"` for create. A named sesh default bypasses automatic context detection and does not fall back on failure.
 
 ## Notes
 

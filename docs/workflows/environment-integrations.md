@@ -14,7 +14,7 @@ Arashi owns Git worktrees. Your development tool owns the context where you work
 | Tool | Best fit |
 | --- | --- |
 | [VS Code, Cursor, or Kiro](/workflows/vscode/) | Editor-first work |
-| [tmux or sesh](/workflows/tmux-and-sesh/) | Terminal windows and sessions |
+| [tmux](/workflows/tmux-and-sesh/) or [sesh](/workflows/sesh/) | Terminal windows and sessions |
 | [Herdr](/workflows/herdr/) | Persistent workspaces with Git provenance |
 | [cmux](/workflows/cmux/) | cmux-managed terminals |
 | [Kitty](/workflows/kitty/) | Reusable live Kitty tabs |
