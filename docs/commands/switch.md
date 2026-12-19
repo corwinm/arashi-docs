@@ -33,7 +33,7 @@ aw switch [filter] [options]
 - `--path` treat the argument as an exact worktree path instead of a fuzzy filter.
 - `--tab` request a tab in the selected supported terminal or managed context for this invocation.
 - `--tmux` open the selected worktree in a new plain tmux window for this invocation.
-- `--sesh` run sesh mode in tmux (requires active tmux session and `sesh`).
+- `--sesh` use [sesh](/workflows/sesh/) in tmux or local Rex (Rex requires sesh 2.36+ within 2.x, the Rex CLI on PATH and Remote Control).
 - `--rex` open a fresh [Rex session](/workflows/rex/) for the selected worktree. Use `--rex --tab` for a native tab. Conflicts with other explicit launchers and `--cd`.
 - `--herdr` open or focus the selected existing worktree in a running Herdr session.
 - `--vscode`, `--cursor`, `--kiro` explicitly open the selected worktree in that IDE for one invocation.

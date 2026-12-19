@@ -20,7 +20,7 @@ aw create feature-search --rex
 
 Each invocation creates a fresh session with one shell in the selected worktree. Create implies launch and switch and opens only the primary worktree. Return to the original session in Rex to resume your tabs and panes. Repeating the command creates another session even if the label matches. Arashi leaves sessions running when you remove worktrees.
 
-Native sessions need neither tmux nor sesh. The separate [sesh flow](/workflows/tmux-and-sesh/) uses tmux. Plain commands retain their automatic behavior, including tmux precedence. To opt in for either command, set the corresponding default in your configuration.
+Native sessions need neither tmux nor sesh. Use [sesh](/workflows/sesh/) 2.36+ to reuse a local session by path. Nested [tmux](/workflows/tmux-and-sesh/) takes precedence for sesh. Plain commands retain their automatic behavior, including tmux precedence. To opt in for either command, set the corresponding default in your configuration.
 
 ```json
 {
