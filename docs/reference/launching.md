@@ -66,7 +66,8 @@ During automatic resolution, nested tmux remains authoritative over Herdr, cmux,
 | Rex | Fresh Rex session with `--rex` or a named Rex default | Focused tab in the invoking session, including `--rex --tab` | Full live `REX_BLOCK` and `rex` on PATH. Sessions require a verified app and Remote Control. Automatic tabs require `TERM_PROGRAM=rex` |
 | WezTerm | New window | True tab | Current exact pane for tab targeting |
 | managed Kitty | Exact managed session/tab | Managed tab | Managed remote-control identity |
-| tmux / sesh | tmux window or sesh-managed session | Managed tab equivalent | Active tmux/session evidence |
+| tmux / sesh inside tmux | New tmux window | Same window behavior | Active tmux, including nested tmux |
+| [sesh in Rex](/workflows/sesh/) | Create or reuse a local session | Unsupported | sesh 2.36+, verified Rex pane and Remote Control |
 | cmux | Workspace | cmux workspace / vertical tab | Active session identifiers |
 | active-workspace Herdr | Workspace | Herdr tab | Active workspace ID |
 | Terminal.app | New window | Unsupported | No supported true-tab automation |
