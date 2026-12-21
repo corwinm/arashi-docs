@@ -19,6 +19,7 @@ From a coordinated parent or its registered child, omit `target` to use that wor
 ## Options
 
 - `-n, --dry-run`: assess and preview cleanup without cleanup prompts, hooks, or deletion. The assessment may fetch remote metadata into temporary Git storage; it does not update managed worktrees, refs, or configuration.
+- `-v, --verbose` shows commit IDs, change details, upstream and base evidence, and individual cleanup operations. Combine it with `--dry-run` to inspect the plan safely.
 - `-j, --json`: emit one machine-readable envelope without prompts. Supply an explicit target. Unknown completion cannot be manually accepted in this mode.
 - `-f, --force`: authorize discard of dirty or unpublished work and ordinary removal confirmation. It does **not** prove completion, waive unknown integration, or bypass topology checks.
 - `--keep-branches`: remove worktrees while retaining local branches.
@@ -39,7 +40,7 @@ aw finish feature-auth
 
 ## What the assessment means
 
-The report covers the parent and configured children present at their expected locations, even if a child has a different branch. Absent children are listed as nonparticipants. It reports HEAD and branch, staged/unstaged/untracked changes, upstream publication state, effective base policy, integration evidence, reasons, and a cleanup plan when the scope is valid. Repository base configuration takes precedence over workspace base configuration; an omitted policy is not silently replaced with a default branch. Finish uses the current effective base policy, not a remembered create-time override. When policy is omitted, interactive execution asks for a full `refs/heads/...` base ref and, for remote verification, a remote name. Preview never prompts.
+The report covers the parent and configured children present at their expected locations, even if a child has a different branch. Absent children are listed as nonparticipants. The default summary highlights missing bases, uncertain integration, work at risk, and required decisions. Review the listed branches before confirming. After consent, check the outcome for failed or skipped operations. The verbose report includes HEAD and branch, staged/unstaged/untracked changes, upstream publication state, effective base policy, integration evidence, reasons, and a cleanup plan when the scope is valid. Repository base configuration takes precedence over workspace base configuration; an omitted policy is not silently replaced with a default branch. Finish uses the current effective base policy, not a remembered create-time override. When policy is omitted, interactive execution asks for a full `refs/heads/...` base ref and, for remote verification, a remote name. Preview never prompts.
 
 When Git successfully lists zero remotes for the meta repository, finish automatically checks its local `meta.baseBranch` (falling back to workspace `baseBranch`) and skips GitHub lookup. Children and meta repositories with any remote use remote verification. A failed remote lookup, missing `origin`, or failed fetch never triggers local verification. Check the Base line or JSON `base.mode` (`local` or `remote`) and `base.oid` for the commit inspected. A missing base or incomplete history leaves integration unknown.
 
