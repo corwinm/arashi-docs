@@ -8,6 +8,21 @@ sidebar:
 
 Start a T3 Code thread in a new coordinated or standalone checkout with `aw create --t3`, or an existing checkout with `aw switch --t3`. Create makes the worktrees; switch reuses the selected checkout without creating or moving anything. Your original conversation stays in its current checkout. Arashi starts the task but does not monitor or complete it.
 
+## Open a checkout in the desktop app
+
+Start T3 Code and set these defaults in `.arashi/config.json` to open the checkout with `t3 app <path>` on create and switch. Arashi looks for `t3` on PATH, then in `~/.t3/bin`. Opening a project sends no task and starts no agent.
+
+```json
+{
+  "defaults": {
+    "create": { "launch": "t3" },
+    "switch": { "mode": "t3" }
+  }
+}
+```
+
+Use `aw create <branch> --no-launch` or `aw switch <branch> --cd` to skip the app once. Use `--t3 "task"` for an explicit agent handoff.
+
 ## Set up T3 Code
 
 Run Arashi on the host containing your repositories and a running local T3 environment. Both commands support standalone repositories. You need matching supported T3 CLI and server versions. See [Compatibility](#compatibility) for adapter requirements.

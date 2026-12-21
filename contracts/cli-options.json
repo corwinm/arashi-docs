@@ -42,7 +42,7 @@
       ],
       "namedLaunchModesBecomeAutomatic": [
         "sesh",
-        "herdr", "rex"
+        "herdr", "rex", "t3"
       ]
     },
     "cdConflicts": [
@@ -58,7 +58,7 @@
       "requiresExplicitT3": true,
       "conflicts": ["--cd", "--launch", "--no-cd", "--tab", "--tmux", "--sesh", "--herdr", "--rex", "--vscode", "--cursor", "--kiro"],
       "redundantOptOuts": ["--ignore-configured-launcher", "--no-default-launch"],
-      "configuredModesBypassed": ["auto", "cd", "launch", "sesh", "herdr", "rex"],
+      "configuredModesBypassed": ["auto", "cd", "launch", "sesh", "herdr", "rex", "t3"],
       "intent": { "default": "default", "grammar": "[A-Za-z0-9][A-Za-z0-9._-]{0,63}", "caseSensitive": true, "acceptedRetry": "saved-success-no-submission", "newSession": "distinct-intent-after-reconciliation" },
       "initialPermission": "full-access",
       "retryOmission": "receipt-pinned",

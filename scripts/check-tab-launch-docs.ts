@@ -71,7 +71,7 @@ const sourceRequirements: Requirement[] = [
       "`--tab`",
       "CLI-only, one-invocation",
       "overrides configured or contextual parent-shell `cd`",
-      "bypasses configured `sesh`, `herdr`, or `rex` launch defaults",
+      "bypasses configured `sesh`, `herdr`, `rex`, or `t3` launch defaults",
       "`--tab` alone uses automatic launcher resolution",
       "conflicts only with explicit `--cd`",
       "canonical `--launch` and `--ignore-configured-launcher` remain compatible",
@@ -224,7 +224,7 @@ function checkConfigurationVocabulary(rootPath: string, found: string[]): void {
   const expectedSwitch = {
     schemaVersion: 1,
     canonicalField: "defaults.switch.mode",
-    modes: ["auto", "cd", "launch", "sesh", "herdr", "rex"],
+    modes: ["auto", "cd", "launch", "sesh", "herdr", "rex", "t3"],
     absentMode: "launch",
     autoOrder: ["tmux", "herdr", "cmux", "ide", "kitty", "cd", "platform"],
     legacyFields: ["defaults.switch.launchMode", "defaults.switch.launch_mode"],
@@ -232,7 +232,7 @@ function checkConfigurationVocabulary(rootPath: string, found: string[]): void {
   const expectedCreate = {
     schemaVersion: 1,
     canonicalField: "defaults.create.launch",
-    modes: ["none", "auto", "sesh", "herdr", "rex"],
+    modes: ["none", "auto", "sesh", "herdr", "rex", "t3"],
     absentMode: "none",
     switch: {
       field: "defaults.create.switch",
@@ -266,7 +266,7 @@ function checkConfigurationVocabulary(rootPath: string, found: string[]): void {
       "opposite-explicit-launchers",
       "invalid-values",
     ],
-    jsonRestrictedModes: ["auto", "sesh", "herdr", "rex"],
+    jsonRestrictedModes: ["auto", "sesh", "herdr", "rex", "t3"],
     failurePreservesCreatedWorktrees: true,
   };
 
