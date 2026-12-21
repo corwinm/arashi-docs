@@ -10,13 +10,24 @@ Start a T3 Code thread in a new coordinated or standalone checkout with `aw crea
 
 ## Open a checkout in the desktop app
 
-Start T3 Code and set these defaults in `.arashi/config.json` to open the checkout with `t3 app <path>` on create and switch. Arashi looks for `t3` on PATH, then in `~/.t3/bin`. Opening a project sends no task and starts no agent.
+Start T3 Code. With the defaults below, `aw create` and `aw switch` open the checkout with `t3 app <path>` without sending a task or starting an agent. Arashi looks for `t3` on PATH, then in `~/.t3/bin`.
+
+- **Configured workspace** — Merge the settings into the existing `.arashi/config.json`. Keep its required `version`, `reposDir`, and `repos` fields. The example is only a fragment of a workspace file.
+- **Standalone checkout** — Merge the example into your personal `~/.arashi/config.json`. In a fresh repository, run `aw init --zero-config` once to prepare standalone worktrees. Creating a repository-local `.arashi/config.json` selects workspace mode. Personal defaults also apply in other repositories unless a workspace overrides them.
+
+When Arashi detects VS Code, Cursor, or Kiro, create reads `defaults.editors.<editor>.create.launch` and falls back to `none` if that setting is absent. The example enables T3 for all three editors and for regular terminals.
 
 ```json
 {
+  "version": "1.0.0",
   "defaults": {
     "create": { "launch": "t3" },
-    "switch": { "mode": "t3" }
+    "switch": { "mode": "t3" },
+    "editors": {
+      "vscode": { "create": { "launch": "t3" } },
+      "cursor": { "create": { "launch": "t3" } },
+      "kiro": { "create": { "launch": "t3" } }
+    }
   }
 }
 ```
