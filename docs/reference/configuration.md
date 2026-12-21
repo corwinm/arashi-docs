@@ -155,8 +155,9 @@ Set shared workspace defaults when the team wants the same behavior. Put persona
 ```
 
 - `defaults.create.switch` selects the new primary worktree after creation.
-- `defaults.create.launch` accepts `none | auto | sesh | herdr | rex`.
-- `defaults.switch.mode` accepts `auto | cd | launch | sesh | herdr | rex`.
+- `defaults.create.launch` accepts `none | auto | sesh | herdr | rex | t3`.
+- `defaults.switch.mode` accepts `auto | cd | launch | sesh | herdr | rex | t3`.
+- Set either field to `t3` to [open the checkout in T3 Code](/workflows/t3-code/#open-a-checkout-in-the-desktop-app). Desktop launch uses `t3 app` and sends no task. The `defaults.t3` settings below apply to task handoffs and diagnostics.
 
 Editor integrations use their own matching scope under `defaults.editors.<editor>.create`. Install [shell integration](/commands/shell/) when `auto` or `cd` should change the current shell directory.
 

@@ -117,7 +117,7 @@ function checkRoot(rootPath: string): string[] {
 function checkStructuredContracts(rootPath: string, found: string[]): void {
   const switchContract = parseJson(rootPath, "contracts/switch-config.json", found);
   if (switchContract !== null) {
-    const expectedModes = ["auto", "cd", "launch", "sesh", "herdr", "rex"];
+    const expectedModes = ["auto", "cd", "launch", "sesh", "herdr", "rex", "t3"];
     const expectedAutoOrder = ["tmux", "herdr", "cmux", "ide", "kitty", "cd", "platform"];
     if (JSON.stringify(switchContract.modes) !== JSON.stringify(expectedModes)) {
       found.push("contracts/switch-config.json changes the persistent switch mode vocabulary for Kitty");
@@ -129,7 +129,7 @@ function checkStructuredContracts(rootPath: string, found: string[]): void {
 
   const createContract = parseJson(rootPath, "contracts/create-launch-config.json", found);
   if (createContract !== null) {
-    const expectedModes = ["none", "auto", "sesh", "herdr", "rex"];
+    const expectedModes = ["none", "auto", "sesh", "herdr", "rex", "t3"];
     if (JSON.stringify(createContract.modes) !== JSON.stringify(expectedModes)) {
       found.push("contracts/create-launch-config.json changes the persistent create launch vocabulary for Kitty");
     }

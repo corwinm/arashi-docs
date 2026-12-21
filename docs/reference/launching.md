@@ -117,8 +117,8 @@ If a supported runtime launch fails after creation, Arashi reports the launch fa
 
 Set a named launcher such as `rex` to opt into sessions. Tab requests are never persisted.
 
-- `defaults.switch.mode`: `auto | cd | launch | sesh | herdr | rex`
-- `defaults.create.launch`: `none | auto | sesh | herdr | rex`
+- `defaults.switch.mode`: `auto | cd | launch | sesh | herdr | rex | t3`
+- `defaults.create.launch`: `none | auto | sesh | herdr | rex | t3`
 
 Use `--tab` only when one invocation should differ from the normal default new-window or independent-session behavior.
 

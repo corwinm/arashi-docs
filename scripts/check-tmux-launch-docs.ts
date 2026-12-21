@@ -14,7 +14,7 @@ const sourceRequirements: Requirement[] = [
       "plain tmux window",
       "non-empty `TMUX`",
       "per-invocation-only",
-      "auto | cd | launch | sesh | herdr | rex",
+      "auto | cd | launch | sesh | herdr | rex | t3",
       "`--tmux` + `--launch`",
       "`--tmux` + `--ignore-configured-launcher`",
       "`--tmux` conflicts with `--cd`, `--sesh`, `--herdr`, `--rex`, `--vscode`, `--cursor`, and `--kiro`",
@@ -32,7 +32,7 @@ const sourceRequirements: Requirement[] = [
       "plain tmux window",
       "non-empty `TMUX`",
       "per-invocation-only",
-      "auto | sesh | herdr | rex",
+      "auto | sesh | herdr | rex | t3",
       "`--tmux` + `--no-launch`",
       "`--tmux` + `--no-switch`",
       "`--tmux` conflicts with `--sesh`, `--herdr`, and `--rex`",
@@ -122,7 +122,7 @@ function checkConfigurationContract(): void {
 
   try {
     const contract = JSON.parse(raw) as { modes?: unknown };
-    const expectedModes = ["auto", "cd", "launch", "sesh", "herdr", "rex"];
+    const expectedModes = ["auto", "cd", "launch", "sesh", "herdr", "rex", "t3"];
     if (JSON.stringify(contract.modes) !== JSON.stringify(expectedModes)) {
       errors.push("contracts/switch-config.json must keep the switch mode vocabulary unchanged");
     }

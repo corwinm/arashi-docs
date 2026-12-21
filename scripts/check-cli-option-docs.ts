@@ -36,9 +36,9 @@ const semanticRequirements = new Map<string, string[]>([
       "`--launch` force launch behavior while preserving a configured named launcher",
       "`--ignore-configured-launcher` ignore a configured named launcher without erasing configured or contextual launch behavior",
       "`--launch --ignore-configured-launcher` requests generic automatic launch",
-      "`--launch` preserves configured `sesh`, `herdr`, or `rex`",
+      "`--launch` preserves configured `sesh`, `herdr`, `rex`, or `t3`",
       "configured `auto`, `cd`, or `launch` behavior remains unchanged",
-      "configured `sesh`, `herdr`, or `rex` keeps launch behavior but uses automatic launcher resolution",
+      "configured `sesh`, `herdr`, `rex`, or `t3` keeps launch behavior but uses automatic launcher resolution",
       "`--cd` conflicts with `--launch`, `--tab`, and every explicit launcher selector",
       "Deprecated compatibility spellings",
       "`--no-cd` maps to `--launch`",
@@ -486,7 +486,7 @@ function checkContract(): void {
       launchPreservesConfiguredLauncher: true,
       ignoreConfiguredLauncher: {
         preserveBehaviorModes: ["auto", "cd", "launch"],
-        namedLaunchModesBecomeAutomatic: ["sesh", "herdr", "rex"]
+        namedLaunchModesBecomeAutomatic: ["sesh", "herdr", "rex", "t3"]
       },
       cdConflicts: ["launch", "tab", "explicit-launcher"],
       explicitLauncherWithTabAuthoritative: true,
@@ -497,7 +497,7 @@ function checkContract(): void {
         requiresExplicitT3: true,
         conflicts: ["--cd", "--launch", "--no-cd", "--tab", "--tmux", "--sesh", "--herdr", "--rex", "--vscode", "--cursor", "--kiro"],
         redundantOptOuts: ["--ignore-configured-launcher", "--no-default-launch"],
-        configuredModesBypassed: ["auto", "cd", "launch", "sesh", "herdr", "rex"],
+        configuredModesBypassed: ["auto", "cd", "launch", "sesh", "herdr", "rex", "t3"],
         intent: { default: "default", grammar: "[A-Za-z0-9][A-Za-z0-9._-]{0,63}", caseSensitive: true, acceptedRetry: "saved-success-no-submission", newSession: "distinct-intent-after-reconciliation" },
         initialPermission: "full-access",
         retryOmission: "receipt-pinned",
