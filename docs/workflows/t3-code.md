@@ -38,7 +38,7 @@ Use `aw create <branch> --no-launch` or `aw switch <branch> --cd` to skip the ap
 
 Run Arashi on the host containing your repositories and a running local T3 environment. Both commands support standalone repositories. You need matching supported T3 CLI and server versions. See [Compatibility](#compatibility) for adapter requirements.
 
-Install a compatible release from the [official T3 releases](https://github.com/pingdotgg/t3code/releases) and check the CLI:
+Install a compatible release from the [official T3 releases](https://github.com/pingdotgg/t3code/releases) and check the CLI (or run `~/.t3/bin/t3 --version` / `aw doctor --t3` when using a bundled install outside `PATH`):
 
 ```bash
 t3 --version
@@ -48,7 +48,7 @@ The official CLI is required for authentication, including when the desktop app 
 
 Set up and authenticate your provider on the same host using T3's [provider setup](https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md).
 
-Arashi uses `~/.t3`, or `T3CODE_HOME` when set. For another profile, pass `--t3-base-dir /absolute/path/to/t3-data`. For a CLI outside `PATH`, pass `--t3-cli /absolute/path/to/t3`. The selected profile must belong to a running local environment on the repository host. Remote environments and custom development layouts without T3's runtime file are unsupported. If preflight fails, check the selected profile, CLI/server versions, authentication, and whether the intended environment is running.
+Arashi uses `~/.t3`, or `T3CODE_HOME` when set. For another profile, pass `--t3-base-dir /absolute/path/to/t3-data`. When `--t3-cli` and `defaults.t3.cli` are unset, Arashi checks `t3` on `PATH` and then falls back to the bundled executable in `<baseDir>/bin/t3` (when a custom base directory is selected) or `~/.t3/bin/t3` (`t3.exe` on Windows). For a CLI in any other location, pass `--t3-cli /absolute/path/to/t3`. The selected profile must belong to a running local environment on the repository host. Remote environments and custom development layouts without T3's runtime file are unsupported. If preflight fails, check the selected profile, CLI/server versions, authentication, and whether the intended environment is running.
 
 ## Check readiness
 
@@ -107,7 +107,7 @@ T3 handoff suppresses configured create launch/switch defaults. Do not combine i
 
 ## Choose a model
 
-Provider, model, and effort flags are optional. Without Arashi overrides or saved preferences, the handoff uses T3's project/server selection and available catalog defaults. If selection is ambiguous, the diagnostic asks you to choose explicitly.
+Provider, model, and effort flags are optional. Without Arashi overrides or saved preferences, the handoff uses T3's project/server selection and available catalog defaults. If multiple eligible instances match, the diagnostic reports ambiguity (`T3_PROVIDER_AMBIGUOUS`) and asks you to choose explicitly; if a selected or default provider is missing, disabled, errored, unavailable, or unauthenticated, it reports `T3_PROVIDER_UNAVAILABLE`.
 
 To override the selection for one task:
 
