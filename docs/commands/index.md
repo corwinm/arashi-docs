@@ -25,6 +25,7 @@ Use this section when you want command-level guidance.
 - [update](/commands/update/) - check for and apply CLI updates.
 - [uninstall](/commands/uninstall/) - inspect and remove a proven Arashi installation.
 - [switch](/commands/switch/) - open a terminal context for a worktree.
+- [t3](/commands/t3/) - explicitly clear a verified stale T3 handoff lock or targeted receipt.
 - [shell](/commands/shell/) - install or remove shell integration and helpers.
 - [completion](/commands/completion/) - generate native Bash, Zsh, Fish, or PowerShell completion.
 - [delete](/commands/delete/) - delete one explicit or multiple interactively selected configured repository dependencies.

@@ -170,7 +170,7 @@ For a nondefault profile, repeat `--t3-base-dir` and `--t3-cli` explicitly durin
 
 Before downgrading Arashi, complete recovery for every unfinished standalone create handoff. If any handoff remains unresolved, keep a CLI that supports standalone T3 create available until recovery is complete. Reconciliation only reads evidence and leaves the receipt unchanged. Older versions can block switch on an unfinished receipt while rejecting the original create command. Preserve the receipt. Reconciliation exits with an error if Arashi cannot verify removal of its temporary session.
 
-- **Locked** — preserve the lock. Verify the owner has stopped and reconcile the selected receipt before any manual intervention. Age alone proves nothing.
+- **Locked** — preserve the lock during inspection. `aw doctor --t3-handoffs` reports whether the lock is `owner-live`, `owner-dead`, `foreign-host`, `legacy-empty`, `unreadable`, or `owner-unverified` without removing anything or relying on age alone. When a lock is stale, preview with [`aw t3 reset --path /path/to/checkout --lock --dry-run`](/commands/t3/) and then rerun without `--dry-run` to clear it explicitly before retrying or reconciling receipts.
 - **Preparing** — a retry of the original intent may dispatch. Keep the same task, permission and selection. A confirmed project alone does not prove task acceptance.
 - **Submitting or legacy** — keep all evidence. Missing messages, inaccessible projects and stale history cannot establish that sending is safe.
 - **Accepted or message confirmed** — do not resubmit. Return to the saved thread even if opening a client failed.
@@ -185,7 +185,7 @@ Accepted handoffs include a hosted T3 link scoped to the environment and thread.
 
 Arashi records handoff progress to prevent duplicate tasks. A retry reuses recorded project/thread identifiers and the saved model selection. Conflicting flags or Arashi preferences require reconciliation; changes to T3 defaults do not replace the saved selection. If a checkout check or launch ticket request fails before submission, correct the problem and retry the same intent. If the project creation reply was lost, a retry may start the task once T3 confirms the saved project ID at the exact checkout. If acceptance is uncertain, a retry can confirm the recorded message but never submits that task again. A successful receipt blocks another handoff.
 
-Follow the reported recovery instructions and inspect the reported thread before removing any receipt or lock. Confirm an interrupted process has stopped and the original task was never accepted before clearing only the exact reported recovery files. Never clear recovery files for other workspaces or repeat a successfully dispatched task.
+Follow the reported recovery instructions and inspect the reported thread before removing any receipt or lock. Confirm an interrupted process has stopped and the original task was never accepted before using [`aw t3 reset`](/commands/t3/) to preview (`--dry-run`) and clear only the exact reported lock or targeted receipt. Before resetting a receipt in environments where older Arashi binaries (`v1.46.0` or earlier, before two-layer locking) may still run, ensure no older Arashi handoff processes are active against the same repository. Never clear recovery files for other workspaces or repeat a successfully dispatched task.
 
 For automation, `--json` returns handoff stages at `data.t3Handoff`, or `error.details.t3Handoff` after a handoff failure. Recovery details appear at `error.details.t3HandoffRecovery` when applicable.
 
